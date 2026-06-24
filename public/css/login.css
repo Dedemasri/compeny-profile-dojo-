@@ -1,0 +1,151 @@
+/* --- LOGIN ADMIN STYLES --- */
+
+:root {
+    --bg-color: #FAF8F5; /* Warna latar belakang krem pucat */
+    --card-bg: #FCFAF7; /* Warna latar belakang kartu */
+    --dojo-red: #9B0A1A; /* Warna merah gelap utama */
+    --text-main: #222222; /* Warna teks judul */
+    --text-muted: #666666; /* Warna teks sub-judul & ikon */
+    --input-bg: #F0EDE5; /* Warna abu-abu krem untuk kotak input */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.admin-login-body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-main);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Judul Utama */
+.dojo-title {
+    color: var(--dojo-red);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Kartu Login */
+.login-card {
+    background-color: var(--card-bg);
+    width: 100%;
+    padding: 40px 35px;
+    border-radius: 6px;
+    /* Memberikan efek shadow menyebar dengan hint warna merah di bagian atas (seperti gambar) */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 
+                0 -4px 20px rgba(155, 10, 26, 0.05);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.card-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1A1A1A;
+}
+
+.card-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Form Styles */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #555555;
+    letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    color: #888888;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid transparent;
+    padding: 14px 15px 14px 45px; /* Padding kiri lebih besar untuk ikon */
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333333;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.input-wrapper input::placeholder {
+    color: #999999;
+}
+
+.input-wrapper input:focus {
+    border: 1px solid rgba(155, 10, 26, 0.3);
+    background-color: #ffffff;
+}
+
+/* Tombol Submit */
+.btn-login {
+    background-color: var(--dojo-red);
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    /* Memberikan efek red glow shadow seperti pada gambar */
+    box-shadow: 0 8px 20px rgba(155, 10, 26, 0.35);
+}
+
+.btn-login:hover {
+    background-color: #800714;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(155, 10, 26, 0.45);
+}

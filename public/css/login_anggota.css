@@ -1,0 +1,109 @@
+/* login.css - Split Layout untuk halaman Login dan Register */
+
+body.dojo-body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden; /* Mencegah halaman bisa di-scroll ke bawah jika tidak perlu */
+}
+
+.split-login-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* --- SISI KIRI (HANYA LOGO) --- */
+.login-left {
+    flex: 1; /* Mengambil 50% layar */
+    background-color: #111827; /* Warna solid gelap agar logo emas menyala */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.left-logo {
+    width: 350px; /* Ukuran logo dibesarkan karena tampil sendirian */
+    max-width: 80%; /* Agar tidak menabrak tepi di layar kecil */
+    height: auto;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5)); /* Efek bayangan elegan */
+    transition: transform 0.3s ease;
+}
+
+.left-logo:hover {
+    transform: scale(1.05); /* Sedikit membesar saat disorot mouse */
+}
+
+/* --- SISI KANAN (FORM) --- */
+.login-right {
+    flex: 1; /* Mengambil sisa 50% layar */
+    background-color: var(--dojo-bg); /* Warna krem Dojo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 420px; /* Membatasi lebar form agar tidak terlalu memanjang */
+}
+
+.login-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-dark);
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.login-subtitle {
+    color: var(--text-gray);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+}
+
+.login-form-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+/* Menyesuaikan jarak label input agar lebih mirip referensi */
+.login-form-group .input-label {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+}
+
+/* --- RESPONSIVITAS UNTUK HP --- */
+@media (max-width: 768px) {
+    body.dojo-body {
+        overflow: auto; /* Kembalikan fungsi scroll untuk layar kecil */
+    }
+    
+    .split-login-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .login-left {
+        flex: none;
+        height: 35vh; /* Sisi logo menyusut di HP */
+    }
+    
+    .left-logo {
+        width: 120px;
+    }
+    
+    .left-welcome {
+        font-size: 1.5rem;
+    }
+    
+    .login-right {
+        flex: none;
+        padding: 3rem 1.5rem;
+    }
+}
