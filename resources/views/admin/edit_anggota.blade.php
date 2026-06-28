@@ -23,7 +23,6 @@
                     <input type="text" value="{{ $anggota->pendaftaran->nama ?? 'Nama Tidak Diketahui' }}" disabled style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; background-color: #f5f5f5; color: #666;">
                     <small style="color: #888;">*Nama diambil dari data pendaftaran.</small>
                 </div>
-
                 {{-- Edit Tingkatan Sabuk --}}
                 <div style="margin-bottom: 15px;">
                     <label style="display: block; font-weight: 600; margin-bottom: 5px;">Tingkatan Sabuk</label>

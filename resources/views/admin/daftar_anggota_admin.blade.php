@@ -6,7 +6,6 @@
     <title>Daftar Anggota - Dojo Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body class="admin-body">
@@ -23,7 +22,7 @@
             <a href="{{ url('/admin-dashboard') }}" class="nav-item {{ Request::is('admin-dashboard') || Request::is('admin/dashboard') ? 'active' : '' }}"><i class="ri-dashboard-line"></i> Dashboard</a>
             <a href="{{ url('/admin/anggota') }}" class="nav-item {{ Request::is('admin/anggota') ? 'active' : '' }}"><i class="ri-group-line"></i> Daftar Anggota</a>
             <a href="{{ url('/admin/kelola-halaman') }}" class="nav-item {{ Request::is('admin/kelola-halaman') ? 'active' : '' }}">
-                <i class="ri-file-edit-line"></i> Kelola Compeny Profile
+                <i class="ri-file-edit-line"></i> Kelola Company Profile
             </a>
             <a href="{{ url('/admin/profile') }}" class="nav-item {{ Request::is('admin/profile') ? 'active' : '' }}"><i class="ri-user-settings-line"></i> Profil Admin</a>
             <a href="{{ url('/admin/galeri') }}" class="nav-item {{ Request::is('admin/galeri') ? 'active' : '' }}"><i class="ri-image-add-line"></i> Kelola Galeri</a>
@@ -52,42 +51,52 @@
 
             <table class="admin-table">
                 <thead>
-                    <tr>
-                        <th>Member</th>
-                        <th>Belt Level</th>
-                        <th>Status</th>
-                        <th>Tgl Bergabung</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($data as $anggota)
-                    <tr>
-                        <td>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span style="font-weight: 700; color: #1a1a1a;">{{ $anggota->pendaftaran->nama ?? 'Nama Tidak Diketahui' }}</span>
-                                <span style="font-size: 12px; color: #888;">{{ $anggota->pendaftaran->email ?? 'Data Baru' }}</span>
-                            </div>
-                        </td>
-                        
-                        {{-- Bagian Warna Sabuk yang Baru --}}
+    <tr>
+        <th>Member</th>
+        <th>Usia</th>
+        <th>Belt Level</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+<tbody>
+    @forelse($data as $anggota)
+    <tr>
+        <td>
+            <div style="display: flex; flex-direction: column;">
+                <span style="font-weight: 700;">{{ $anggota->pendaftaran->nama ?? '-' }}</span>
+            </div>
+        </td>
+        
+        <td>
+            @if(!empty($anggota->pendaftaran->tgl_lahir))
+                {{ \Carbon\Carbon::parse($anggota->pendaftaran->tgl_lahir)->age }} Tahun
+            @else
+                <span style="color: #ccc;">-</span>
+            @endif
+        </td>
+
                         <td>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                {{-- Kotak Warna Dinamis Berdasarkan Sabuk --}}
                                 @php
-                                    $beltColor = '#e0e0e0'; // Default warna putih/abu
-                                    if(str_contains(strtolower($anggota->sabuk), 'kuning')) $beltColor = '#FFD700';
-                                    elseif(str_contains(strtolower($anggota->sabuk), 'hijau')) $beltColor = '#28a745';
-                                    elseif(str_contains(strtolower($anggota->sabuk), 'biru')) $beltColor = '#007bff';
-                                    elseif(str_contains(strtolower($anggota->sabuk), 'cokelat') || str_contains(strtolower($anggota->sabuk), 'coklat')) $beltColor = '#8B4513';
-                                    elseif(str_contains(strtolower($anggota->sabuk), 'hitam')) $beltColor = '#212529';
+                                    $belt = $anggota->sabuk ?? 'Putih';
+                                    $beltColor = '#e0e0e0';
+                                    $kyuLabel = '';
+                                    if(str_contains(strtolower($belt), 'putih')) { $beltColor = '#e0e0e0'; $kyuLabel = '(Kyu 10)'; }
+                                    elseif(str_contains(strtolower($belt), 'kuning')) { $beltColor = '#FFD700'; $kyuLabel = '(Kyu 8-7)'; }
+                                    elseif(str_contains(strtolower($belt), 'hijau')) { $beltColor = '#28a745'; $kyuLabel = '(Kyu 6)'; }
+                                    elseif(str_contains(strtolower($belt), 'biru')) { $beltColor = '#007bff'; $kyuLabel = '(Kyu 5-4)'; }
+                                    elseif(str_contains(strtolower($belt), 'cokelat') || str_contains(strtolower($belt), 'coklat')) { $beltColor = '#8B4513'; $kyuLabel = '(Kyu 3-1)'; }
+                                    elseif(str_contains(strtolower($belt), 'hitam')) { $beltColor = '#212529'; $kyuLabel = '(DAN 1-6)'; }
                                 @endphp
-                                
+
                                 <div style="width: 12px; height: 12px; border-radius: 50%; background-color: {{ $beltColor }}; border: 1px solid #999; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"></div>
-                                
-                                <span style="font-weight: 600; color: #333;">
-                                    {{ $anggota->sabuk ?? 'Sabuk Putih' }}
-                                </span>
+
+                                <div>
+                                    <span style="font-weight: 600; color: #333;">{{ $belt }}</span>
+                                    <div style="font-size: 12px; color: #666;">{{ $kyuLabel }}</div>
+                                </div>
                             </div>
                         </td>
 
@@ -102,24 +111,20 @@
                                 </span>
                             @endif
                         </td>
+
                         <td style="color: #666;">{{ $anggota->created_at ? $anggota->created_at->format('d M Y') : '-' }}</td>
+                        
                         <td>
                             <div style="display: flex; gap: 8px;">
-                                
-                                {{-- Tombol Lihat Akte --}}
                                 @if(!empty($anggota->pendaftaran->file_akte))
                                     <a href="{{ asset('storage/akte/' . $anggota->pendaftaran->file_akte) }}" target="_blank" title="Lihat Akte" style="background-color: #17a2b8; color: #fff; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;">
                                         <i class="ri-file-text-line"></i>
                                     </a>
                                 @endif
-
-                                {{-- Tombol Edit --}}
                                 <a href="{{ url('/admin/anggota/edit/' . $anggota->id_anggota) }}" title="Edit" style="background-color: #ffc107; color: #000; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px;">
                                     <i class="ri-pencil-line"></i>
                                 </a>
-
-                                {{-- Tombol Hapus --}}
-                                <form action="{{ url('/admin/anggota/hapus/' . $anggota->id_pendaftaran) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus anggota ini? Seluruh data pendaftaran akan hilang.');">
+                                <form action="{{ url('/admin/anggota/hapus/' . $anggota->id_anggota) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus anggota ini? Seluruh data pendaftaran akan hilang.');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" title="Hapus" style="background-color: #dc3545; color: white; width: 32px; height: 32px; border-radius: 6px; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px;">
@@ -131,7 +136,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" style="text-align: center; padding: 40px; color: #888;">
+                        <td colspan="6" style="text-align: center; padding: 40px; color: #888;">
                             Belum ada anggota aktif.
                         </td>
                     </tr>

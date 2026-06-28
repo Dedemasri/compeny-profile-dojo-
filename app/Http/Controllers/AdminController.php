@@ -115,23 +115,26 @@ class AdminController extends Controller
     }
 
     public function updateAnggota(Request $request, $id) 
-    {
-        $this->checkLogin();
-        
-        $request->validate([
-            'sabuk' => 'required|string|max:255',
-            'status_2' => 'required|string|max:255'
-        ]);
+{
+    $this->checkLogin();
+    
+    // Pastikan validasi menyertakan status_prestasi
+    $request->validate([
+        'sabuk' => 'required|string|max:255',
+        'status_2' => 'required|string|max:255',
+        'status_prestasi' => 'required|string|max:20' // Tambahkan ini
+    ]);
 
-        $anggota = Anggota::findOrFail($id);
-        
-        $anggota->update([
-            'sabuk' => $request->sabuk,
-            'status_2' => $request->status_2,
-        ]);
+    $anggota = Anggota::findOrFail($id);
+    
+    $anggota->update([
+        'sabuk' => $request->sabuk,
+        'status_2' => $request->status_2,
+        'status_prestasi' => $request->status_prestasi, // Pastikan baris ini ada
+    ]);
 
-        return redirect('/admin/anggota')->with('success', 'Data anggota berhasil diperbarui!');
-    }
+    return redirect('/admin/anggota')->with('success', 'Data anggota berhasil diperbarui!');
+}
 
     public function hapusAnggota($id) 
     {
@@ -552,4 +555,5 @@ class AdminController extends Controller
         // Jika bukan format jam, return apa adanya
         return trim($jamSelesai);
     }
+    
 }
